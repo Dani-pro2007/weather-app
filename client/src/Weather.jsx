@@ -1,25 +1,12 @@
-/**
- * WeatherApp.jsx
- *
- * A clean, responsive weather dashboard built with React.
- * No extra npm packages needed — only React.
- *
- * Setup:
- *  1. Copy this file into your React project (src/WeatherApp.jsx)
- *  2. Import it in App.jsx:  import WeatherApp from "./WeatherApp";
- *  3. Render it:             <WeatherApp />
- *  4. Add Google Fonts to your public/index.html <head>:
- *     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
- *
- * API: WeatherAPI.com (free tier — 1 million calls/month)
- *  - Key is embedded below for demo. In production, proxy through your backend.
- */
+
 
 import { useState, useEffect, useCallback } from "react";
 
 // ─── Config ────────────────────────────────────────────────────────────────────
-const API_KEY = "a1b881ba0d9a49f18c3101943262903";
-const API_BASE = "https://api.weatherapi.com/v1/forecast.json";
+// Use your Render URL here after you deploy the backend
+const BACKEND_URL = process.env.NODE_ENV === 'production' 
+  ? "https://your-app-name.onrender.com" 
+  : "http://localhost:5000";
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -617,22 +604,24 @@ export default function WeatherApp() {
   }, []);
 
   // Fetch weather from WeatherAPI
-  const fetchWeather = useCallback(async (query) => {
-    setLoading(true);
-    setError("");
-    try {
-      const res = await fetch(
-        `${API_BASE}?key=${API_KEY}&q=${encodeURIComponent(query)}&days=10&aqi=yes&alerts=yes`
-      );
-      if (!res.ok) throw new Error("City not found. Try another name.");
-      const json = await res.json();
-      setData(json);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+
+// ─── Updated fetchWeather Function ───────────────────────────────────────────
+const fetchWeather = useCallback(async (query) => {
+  setLoading(true);
+  setError("");
+  try {
+    // We now call OUR server, which safely handles the API key
+    const res = await fetch(`${BACKEND_URL}/api/weather?city=${encodeURIComponent(query)}`);
+    
+    if (!res.ok) throw new Error("City not found or server error.");
+    const json = await res.json();
+    setData(json);
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setLoading(false);
+  }
+}, []);
 
   // Auto-detect location on mount
   useEffect(() => {
