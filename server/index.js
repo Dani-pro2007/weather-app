@@ -23,4 +23,8 @@ app.get('/api/weather', async (req, res) => {
   }
 });
 
+app.get('/', async(req , res)=>{
+  res.send('<h1> Running Successful </h1>')
+})
+
 app.listen(PORT, () => console.log(`Server running on ${PORT}`));
