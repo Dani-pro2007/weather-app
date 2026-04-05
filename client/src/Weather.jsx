@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from "react";
 // ─── Config ────────────────────────────────────────────────────────────────────
 // Use your Render URL here after you deploy the backend
 const BACKEND_URL = process.env.NODE_ENV === 'production' 
-  ? "https://your-app-name.onrender.com" 
+  ? "https://weather-app-4zt0.onrender.com" 
   : "http://localhost:5000";
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
